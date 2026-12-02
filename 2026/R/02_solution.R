@@ -109,3 +109,8 @@ part_2 <- function(input) {
 # ---- Results ----
 part_1(input) # 3769
 part_2(input) # 6175
+
+# ---- benchmarking ----
+#   expression         min   median `itr/sec` mem_alloc `gc/sec` n_itr  n_gc total_time
+# 1 part_1(input)   4.87ms   5.76ms      175.        NA     4.21    83     2      475ms
+# 2 part_2(input)   8.01ms   8.71ms      114.        NA     6.85    50     3      438ms
