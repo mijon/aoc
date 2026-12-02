@@ -7,7 +7,7 @@ parseInput = map read . lines
 countOccurences :: Ord a => [a] -> [Int]
 countOccurences ns = map length $ group $ sort ns
 
--- This applicative use here is equivalent to LifeA2 from Control.Applicative,
+-- This applicative use here is equivalent to LiftA2 from Control.Applicative,
 -- and also equal to the S' combinator
 countGroups :: Ord a => [a] -> [(a, Int)]
 countGroups = zip <$> (nub . sort) <*> countOccurences
