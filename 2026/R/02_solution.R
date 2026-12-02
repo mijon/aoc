@@ -106,11 +106,46 @@ part_2 <- function(input) {
   part_1(paste(output, collapse = ""))
 }
 
+# ---- Optimisations ----
+# NOTE: this was done after the original solve, and after a quick browse of
+# Reddit.
+#
+# Of course, since we can rearrange all the waypoints into whatever arrangement
+# we want, the max overall length is the arrangement which maximises each step.
+# Which will be runs of equal waypoints until we run out of a waypoint type,
+# then we pick the next furthest one, which is always the previous entry in the
+# cycle of 'roygbv', which has a jump length of 5.
+#
+# In other words:
+# - We start on a "r", therefore the furthest away we can get is to the next "r"
+# - if we do that for all the "r" then we will have traveled 6 * n_r
+# - then we jump to a "v" (5 spaces)
+# - then we do all the "v"s (6 * n_v) etc
+part_2_2 <- function(input) {
+  menu <- input |>
+    parse_input() |>
+    gen_menu()
+  
+  # menu <- pmax(0, menu - 1)
+  base <- sum(menu) * 6 
+  # base assumes all jump lengths are 6 spaces, so we have to deduct for when we jump between different waypoints
+  base - sum(menu != 0)
+}
+
+# Of course, now we've been staring at our input for long enough.
+part_2_3 <- function(input) {
+  str_length(input) * 6 - 5
+}
+
 # ---- Results ----
 part_1(input) # 3769
 part_2(input) # 6175
+part_2_2(input) # 6175
+part_2_3(input) # 6175
 
 # ---- benchmarking ----
-#   expression         min   median `itr/sec` mem_alloc `gc/sec` n_itr  n_gc total_time
-# 1 part_1(input)   4.87ms   5.76ms      175.        NA     4.21    83     2      475ms
-# 2 part_2(input)   8.01ms   8.71ms      114.        NA     6.85    50     3      438ms
+#   expression           min   median `itr/sec` mem_alloc `gc/sec` n_itr  n_gc total_time
+# 1 part_1(input)     4.87ms   5.76ms      175.        NA     4.21    83     2      475ms
+# 2 part_2(input)     8.01ms   8.71ms      114.        NA     6.85    50     3      438ms
+# 3 part_2_2(input)   93.4µs   99.5µs     9269.        NA     8.51  4356     4      470ms
+# 4 part_2_3(input)   1.34µs   2.03µs   428374.        NA        0 10000     0     23.3ms
