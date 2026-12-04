@@ -23,17 +23,17 @@ parse_input <- function(input) {
 # For example, "??bg?v??":
 # we have:
 #
-# |                 |        mod        |
-# | col | known pos | 1 | 2 | 3 | 4 | 5 |
-# |-----|-----------|---|---|---|---|---|
-# | b   | 2         | 0 | 0 | 2 | 2 | 2 |
-# | g   | 3         | 0 | 1 | 0 | 3 | 3 |
-# | v   | 6         | 0 | 0 | 0 | 2 | 1 |
-# |-----|-----------|---|---|---|---|---|
-# |     |           | x | x | x | x | ^ |
+# |                 |      mod      |
+# | col | known pos | 1 | 2 | 3 | 4 |
+# |-----|-----------|---|---|---|---|
+# | b   | 3         | 0 | 1 | 0 | 3 |
+# | g   | 4         | 0 | 0 | 1 | 0 |
+# | v   | 6         | 0 | 0 | 0 | 2 |
+# |-----|-----------|---|---|---|---|
+# |     |           | x | x | x | ^ |
 #
 #
-# mod 5 is the first one that results in all rows being different values,
+# mod 4 is the first one that results in all rows being different values,
 # therefore the minimum sequence length is 5.
 
 min_instructions <- function(v) {
